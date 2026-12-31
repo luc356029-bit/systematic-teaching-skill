@@ -16,9 +16,9 @@
   <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/compressibility.webp"><img src="examples/compressibility.webp" width="50%" alt="从侧栏定位压缩因子图，查看重点标注、公式推导和作业例题"></a>
 </p>
 
-左图跟踪同一摩尔气体，讲清节流过程中谁对谁做功。右图展示如何用压缩因子图反求压力，重点旁标明了判断依据和掌握要求。
 
-## 如何实现
+
+## 运作逻辑
 
 1. **确定起点和目标**。通过几轮问答，弄清你已经会什么、卡在哪里，以及学完后希望独立解决什么问题。
 2. **搭建知识树**。主代理和两个子代理分别梳理资料、筛选重点，再通过问卷确认哪些基础需要补讲，据此安排章节和讲解深度。
