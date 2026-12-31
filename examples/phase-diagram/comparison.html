@@ -1,0 +1,241 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>系统教学 · 杠杆规则试读对照</title><style>
+
+    .gas-compression .formula{display:block;text-align:center;overflow-x:auto;padding:.2em 0;margin:.6em 0;font-family:"Cambria Math","STIX Two Text","Times New Roman",serif;font-size:1.12em}
+    .gas-compression .math-line{display:block;white-space:nowrap;line-height:1.65;margin:.25em 0}
+    .gas-compression .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .1em}
+    .gas-compression .num,.gas-compression .den{display:block;padding:.09em .23em}
+    .gas-compression .num{border-bottom:1px solid currentColor}
+    .gas-compression sup,.gas-compression sub{font-size:.76em}
+    .gas-compression sup:has(.frac){vertical-align:.8em}
+    .gas-compression summary{cursor:pointer}
+  
+
+.n-equilibrium .formula{display:block;margin:.8em auto;padding:.25em 0;overflow-x:auto;max-width:100%;text-align:center;font:1.18em/1.45 "Cambria Math","STIX Two Math","Times New Roman",serif}
+.n-equilibrium .math-line{display:block;width:max-content;min-width:100%;white-space:nowrap}
+.n-equilibrium .math-line+.math-line{margin-top:.45em}
+.n-equilibrium .formula sub{font-size:.7em;line-height:0;font-style:normal}
+.n-equilibrium .frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15}
+.n-equilibrium .num,.n-equilibrium .den{display:block;padding:.12em .15em .22em}
+.n-equilibrium .num{border-bottom:1px solid currentColor}
+.n-equilibrium figure{margin:.9em auto;max-width:640px;overflow:auto}
+.n-equilibrium svg{display:block;width:100%;min-width:420px}
+.n-equilibrium .part-label{font-weight:650;color:#12586c}
+.n-equilibrium summary{cursor:pointer}
+
+
+:root{color-scheme:light;--ink:#132f33;--muted:#4b6264;--teal:#07695f;--sea:#e9f5f1;--rule:#cfdbd7;--orange:#934820;--paper:#fff;--sand:#fcf5e9}
+*{box-sizing:border-box}
+html{scroll-padding-top:1em}
+body{background:#f5f7f5;margin:0;color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;line-height:1.8;font-size:16px}
+main{max-width:1160px;margin:0 auto;padding:0 clamp(14px,3.6vw,46px) 64px}
+.hero{padding:clamp(28px,5vw,58px) 0 14px}
+.strap,.numtag{font-size:.78rem;font-weight:750;letter-spacing:.07em;color:var(--teal)}
+h1,h2,h3,h4{line-height:1.42;letter-spacing:-.012em}
+h1{font-size:clamp(1.7rem,4.2vw,2.7rem);margin:.35em 0 .15em;font-weight:760}
+.hero p{margin:.7em 0;font-size:1rem;color:var(--muted);max-width:48em}
+nav{display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-weight:600;font-size:.93rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:12px 0}
+a{color:#00695d;text-underline-offset:.21em}nav a{text-decoration:none}
+h2{font-size:clamp(1.25rem,2.7vw,1.72rem);margin:5px 0 8px}
+.panel{margin-top:40px}
+.aim{color:var(--muted);margin:0 0 18px}
+.pair{position:relative;isolation:isolate}
+.key{position:absolute;width:1px;height:1px;opacity:0}
+.switch{display:flex;gap:4px;min-width:165px;max-width:350px;padding:4px;border-radius:12px;background:#e1ebe7;margin-bottom:12px}
+.switch label{cursor:pointer;flex:1;padding:6px 10px;font-weight:700;text-align:center;border-radius:9px;color:#325b57;white-space:nowrap;font-size:15px}
+.a:checked~.switch .la,.b:checked~.switch .lb,.both:checked~.switch .lab{background:var(--teal);color:white;box-shadow:0 1px 3px #11382c12}
+.key:focus-visible~.switch{outline:2px solid var(--orange)}
+.grid{display:grid;align-items:start;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.a:checked~.grid .vb,.b:checked~.grid .va{display:none}
+.a:checked~.grid,.b:checked~.grid{grid-template-columns:minmax(0,1fr)}
+.reading,.box{border:1px solid var(--rule);padding:clamp(16px,2.4vw,30px);border-radius:16px;background:var(--paper);min-width:0;overflow-wrap:anywhere}
+.reading>section{max-width:47em;margin:auto}
+.reading .badge{color:var(--teal);font-size:.86rem;font-weight:700;border-bottom:1px solid var(--rule);padding-bottom:8px;margin:0 auto 18px;max-width:55em}
+.reading h2,.reading h3{font-size:1.07em;margin:1.2em 0 .5em}
+.reading section>h2:first-of-type,.reading section>h3:first-child,.reading section>style+h3,.reading section>style+h2{font-size:1.23em;margin:0 0 .7em}
+p{margin:.8em 0} strong{font-weight:710}
+.reading strong{color:#075f58}
+figure{margin:1.25em 0}
+figure svg{height:auto}
+figcaption,.small,footer{font-size:.87rem;color:var(--muted)}
+math[display=block]{display:block;font-size:1.09em;overflow-x:auto;max-width:100%;margin:1em 0;padding:.35em .1em;white-space:nowrap}
+math[display=inline]{font-size:1em}
+.reading .formula{font-variant-numeric:lining-nums}
+.reading .gas-compression .math-line{min-width:100%;width:max-content}
+summary{cursor:pointer;font-weight:690;line-height:1.6;padding:12px 0;color:var(--teal)}
+summary:hover{color:#163e40}
+summary::marker{color:var(--teal)}
+details>p:last-child{margin-bottom:.4em}
+details[open]>summary{padding-bottom:5px}
+.reading details{margin:1em 0 .1em;border-top:1px solid var(--rule);background:#f6faf9;border-radius:0 0 10px 10px;padding:0 12px 6px}
+.quiz,.answer{margin-top:12px;padding:14px 20px;border-radius:12px;background:var(--sea)}
+.quiz h3{margin:0;color:#085a55;font-size:.96em}
+.quiz p{margin:.35em 0}
+.quiz summary{padding:4px 0 0}
+.answer{background:var(--sand);padding-block:4px}
+.answer summary,.answer summary::marker{color:var(--orange)}
+.answer[open]{padding-bottom:16px}
+.box{margin:14px 0}
+.box h3{font-size:1.15em;margin:.1em 0 .6em}
+.box h4{margin:1.3em 0 .2em}
+.tablewrap{overflow-x:auto;padding:0 0 5px}
+table{border-collapse:collapse;font-size:.93rem;width:100%;line-height:1.57}
+th,td{text-align:left;vertical-align:top;padding:10px 9px;border-bottom:1px solid #d9e3df}
+th{background:#e9f4f0;color:#185352}
+td:first-child{font-weight:600}
+td:nth-child(n+2){font-variant-numeric:tabular-nums}
+.score{font-family:inherit;white-space:nowrap}
+ol,ul{padding-left:1.35em}li{margin:.45em 0}
+.info{border-top:1px solid var(--rule)}
+.prompt{line-height:1.8;white-space:pre-wrap;font:inherit;font-size:.94em;color:#264c4b;background:#f1f7f4;padding:15px;border-radius:10px}
+.outline{border-top:1px solid var(--rule)}
+.outline article{margin:.8em auto;max-width:49em;font-size:.95em;overflow-wrap:anywhere}
+.outline h1{font-size:1.2em}.outline h2{font-size:1.1em;margin:1.25em 0 .5em}
+.outline p{margin:.7em 0}
+.outline article table{font-size:.9em}
+.outline article{overflow-x:auto}
+footer{border-top:1px solid var(--rule);padding-top:18px;margin-top:32px}
+:focus-visible{outline:3px solid #bf6628;outline-offset:3px}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.panel{margin-top:28px}.reading .badge{margin-bottom:14px}}
+@media(max-width:600px){body{font-size:16px}.hero p{font-size:.95em}nav{gap:6px 18px}nav a{font-size:14px}.reading,.box{border-radius:12px;padding:15px}.reading h3{font-size:1.05em}.quiz,.answer{padding-inline:14px}summary{font-size:.95em}.switch{max-width:none}.grid{gap:12px}th,td{font-size:14px;padding:8px 5px}.reading .n-equilibrium svg{min-width:380px}.reading figure{overflow-x:auto}.reading figure svg{min-width:375px}figcaption{font-size:13px}}
+@media print{.grid{display:block}.reading{display:block!important;margin:1em 0}nav,.switch{display:none}body{background:white;font-size:11pt}details,figure{break-inside:avoid}}
+
+html{background:white}
+body{background:white;margin:0;color:#202924;font:17px/1.75 'Noto Sans CJK SC','Microsoft YaHei',sans-serif}
+main{max-width:850px;margin:0 auto;padding:28px 22px 44px;box-sizing:border-box}
+.sample{background:white;border:1px solid #dce3df;border-radius:10px;padding:22px 26px;margin:18px 0}
+.sample section{margin:0!important;padding:0!important;border:0!important;background:white!important}
+.sample h2,.sample h3{font-weight:700;color:#203b33;line-height:1.45;margin:0 0 12px;font-size:21px}
+.sample p{font-size:17px;line-height:1.75;margin:0 0 12px}
+.sample figure{margin:14px auto;padding:0;overflow-x:auto;background:white;border:0;max-width:100%}
+.sample svg{display:block;max-width:100%;height:auto;margin:auto}
+.sample figcaption{font-size:13px;color:#52635d;text-align:center}
+.label{font-size:14px;color:#376557;font-weight:700;margin:0 0 10px}
+body.screenshot main{padding:0}
+body.screenshot .sample{margin:0;border-radius:0;border:0;padding:24px 30px}
+@media(max-width:600px){main{padding:16px 12px}.sample{padding:14px 12px}.sample p{font-size:16px}}
+</style></head><body><main><h1>二元气液相图：杠杆规则</h1><p>2026-12-12 实际隔离对照，摘自当日试读稿；同一材料与教学要求，分别直接生成和加用 Skill v2026.12.08 的正文规则。仅移除原对照页面中的其他主题及私人课程资料链接，保留两份正文、示意图、练习和可折叠解答。</p><div class="sample"><div class="label">直接生成</div><section>
+  <h2>定压气液平衡图里，8 mol 样品有多少变成了蒸气？</h2>
+  <p>在带活塞的密闭容器里装入 4.4 mol A 和 3.6 mol B。两者形成理想溶液，B 更易挥发。保持压力不变，加热到图中的 <i>T</i>₀，等气液两相达到平衡。容器里的 B 一共还是 3.6 mol，所以<strong>总组成</strong>为 <i>X</i><sub>B</sub> = 3.6 ÷ 8 = 0.45。</p>
+  <p>横轴向右，B 的摩尔分数增大。纵轴向上，温度升高。沿 0.45 竖直向上读，碰到下方液相线时出现第一个气泡，碰到上方气相线时最后一滴液体消失。<strong>两线之间，气液共存</strong>。</p>
+  <figure style="margin:1em auto;max-width:660px">
+    <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 416" role="img" aria-label="定压温度组成示意图。温度 T₀ 的水平线与下方液相线交于 0.30，与上方气相线交于 0.70。总组成 0.45 在两者之间，左右线段长 0.15 和 0.25。" style="width:100%;display:block;background:#fff;font:17px sans-serif;fill:#1f3345">
+      <path d="M70 40 Q520 170 570 300 Q120 170 70 40Z" fill="#ecf4f6"></path>
+      <path d="M70 17V330H601" fill="none" stroke="#344b5e" stroke-width="1.8"></path>
+      <path d="M65 22L70 10L75 22ZM598 325L610 330L598 335Z" fill="#344b5e"></path>
+      <text x="55" y="23" text-anchor="end">温度 T</text>
+      <text x="570" y="29" text-anchor="end">压力恒定</text>
+      <path d="M70 40Q520 170 570 300" fill="none" stroke="#ab4b15" stroke-width="3"></path>
+      <path d="M70 40Q120 170 570 300" fill="none" stroke="#116392" stroke-width="3"></path>
+      <g text-anchor="middle">
+        <text x="431" y="92" fill="#ab4b15">气相区</text>
+        <text x="170" y="272" fill="#116392">液相区</text>
+        <text x="268" y="127">气液两相区</text>
+        <text x="265" y="67" fill="#ab4b15">气相线</text>
+        <path d="M265 74L270 105" stroke="#ab4b15" fill="none"></path>
+        <text x="380" y="282" fill="#116392">液相线</text>
+        <path d="M380 262L370 235" stroke="#116392" fill="none"></path>
+      </g>
+      <path d="M70 170H220V330M420 170V330" fill="none" stroke="#738492" stroke-dasharray="5 5" stroke-width="1.5"></path>
+      <path d="M295 170V330" stroke="#68399b" stroke-dasharray="5 4" stroke-width="1.7"></path>
+      <text x="54" y="176" text-anchor="end" font-style="italic">T₀</text>
+      <path d="M220 170H420" stroke="#1f3345" stroke-width="2.5"></path>
+      <circle cx="220" cy="170" r="6" fill="#116392"></circle>
+      <circle cx="420" cy="170" r="6" fill="#ab4b15"></circle>
+      <path d="M295 162L303 170L295 178L287 170Z" fill="#68399b"></path>
+      <g text-anchor="middle">
+        <text x="257.5" y="160">0.15</text>
+        <text x="357.5" y="160">0.25</text>
+        <text x="70" y="352">0</text><text x="70" y="374">纯 A</text>
+        <text x="570" y="352">1</text><text x="570" y="374">纯 B</text>
+        <g fill="#116392"><text x="220" y="352">0.30</text><text x="220" y="375">液相 x<tspan baseline-shift="sub" font-size="12">B</tspan></text></g>
+        <g fill="#68399b"><text x="295" y="352">0.45</text><text x="295" y="375">总体 X<tspan baseline-shift="sub" font-size="12">B</tspan></text></g>
+        <g fill="#ab4b15"><text x="420" y="352">0.70</text><text x="420" y="375">气相 y<tspan baseline-shift="sub" font-size="12">B</tspan></text></g>
+        <text x="320" y="406">B 的摩尔分数</text>
+      </g>
+    </svg>
+  </figure>
+  <p>在 (0.45, <i>T</i>₀) 标出代表整份样品的菱形点。两相温度相同，所以<strong>过该点画水平线</strong>。把两个交点向下投影，读得液相中 B 占 <i>x</i><sub>B</sub> = 0.30，气相中 B 占 <i>y</i><sub>B</sub> = 0.70。B 易挥发，气相中 B 的比例确实更高。</p>
+  <h3>用 B 的物料衡算推导杠杆规则</h3>
+  <p>设液相、气相各有 <i>n</i><sub>液</sub>、<i>n</i><sub>气</sub> mol。每相的总摩尔数乘以 B 在该相的摩尔分数，就得到该相中 B 的摩尔数。两份相加等于全部 B 的摩尔数。</p>
+  <div style="text-align:center;line-height:1.9;overflow-x:auto">
+    <div><i>x</i><sub>B</sub> <i>n</i><sub>液</sub> + <i>y</i><sub>B</sub> <i>n</i><sub>气</sub> = <i>X</i><sub>B</sub> (<i>n</i><sub>液</sub> + <i>n</i><sub>气</sub>)</div>
+    <div>展开右边，按两相分别移项</div>
+    <div><i>n</i><sub>液</sub> (<i>X</i><sub>B</sub> − <i>x</i><sub>B</sub>) = <i>n</i><sub>气</sub> (<i>y</i><sub>B</sub> − <i>X</i><sub>B</sub>)</div>
+    <div><i>n</i><sub>液</sub> / <i>n</i><sub>气</sub> = (<i>y</i><sub>B</sub> − <i>X</i><sub>B</sub>) / (<i>X</i><sub>B</sub> − <i>x</i><sub>B</sub>)</div>
+    <div>= (0.70 − 0.45) / (0.45 − 0.30) = 0.25 / 0.15 = 5 / 3</div>
+  </div>
+  <p>这就是杠杆规则。<strong>液相量与气相量之比等于右段长与左段长之比</strong>。8 mol 分成 5 + 3 份，液相有 5 mol，气相有 3 mol。总组成更靠近液相端，液相果然更多。</p>
+  <p>只在两相共存时用。横轴用摩尔分数，算出的是摩尔数之比。换成质量分数，算出的就是质量之比。</p>
+  <h3>练习</h3>
+  <p>另取 3.2 mol A 和 4.8 mol B，在相同压力和 <i>T</i>₀ 下达到平衡。求总组成、两相组成和两相各有多少摩尔。</p>
+  <details>
+    <summary>查看解答</summary>
+    <p><i>X</i><sub>B</sub> = 4.8 ÷ (3.2 + 4.8) = 0.60。温度、压力都没变，水平线仍与两条曲线交在 <i>x</i><sub>B</sub> = 0.30 和 <i>y</i><sub>B</sub> = 0.70。0.60 落在两者之间，气液共存。</p>
+    <p>液相与气相的摩尔数之比为 (0.70 − 0.60) ∶ (0.60 − 0.30) = 1 ∶ 3。每份 8 ÷ 4 = 2 mol，故<strong>液相 2 mol，气相 6 mol</strong>。验算 B 的总量为 0.30 × 2 + 0.70 × 6 = 4.8 mol。</p>
+  </details>
+</section></div><div class="sample"><div class="label">使用 Skill</div><section class="n-equilibrium">
+
+<h3>定压下，一份混合物里有多少液体、多少蒸气？</h3>
+<p class="part-label">（同一温度下，图上的三个点分别代表谁）</p>
+<p>把 A、B 两种液体混合，密闭后保持压力不变。加热到图中 <i>T</i><sub>0</sub>，等液体和蒸气达到<strong data-term="气液平衡">气液平衡</strong>，即蒸发和凝结的速率相等，两相的量和组成都稳定下来。此时怎么知道 B 在哪一相里占比更高？</p>
+<p>看下面的<strong data-term="温度–组成图">温度–组成图</strong>。纵轴是温度，横轴是 B 的摩尔分数。沿竖直方向从低温往上看，下方只有液体，越过下边界<strong data-term="液相线">液相线</strong>就进入气液共存的<strong data-term="两相区">两相区</strong>，再越过上边界<strong data-term="气相线">气相线</strong>就只剩蒸气。</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 640 448" role="img" aria-label="定压温度组成图。温度 T 零处的水平线依次经过液相点 L、物系点 M 和气相点 G，三点向下投影读得 B 的摩尔分数为 0.30、0.45 和 0.70。">
+<rect width="640" height="448" rx="9" fill="#f8fafc"></rect>
+<g stroke-linejoin="round" fill="none">
+<path d="M80 58 C96.67 78.53 113.33 96.37 130 112.35 C146.67 128.34 163.33 142.47 180 155.26 C196.67 168.06 213.33 179.52 230 190 C246.67 200.48 263.33 209.96 280 218.7 C296.67 227.43 313.33 235.41 330 242.8 C346.67 250.19 363.33 257 380 263.33 C396.67 269.67 413.33 275.54 430 281.03 C446.67 286.53 463.33 291.64 480 296.45 C496.67 301.26 513.33 305.76 530 310 C546.67 314.24 563.33 318.23 580 322 L580 370 H80 Z" fill="#e2f2f7"></path>
+<path d="M80 58 C96.67 61.77 113.33 65.76 130 70 C146.67 74.24 163.33 78.74 180 83.55 C196.67 88.36 213.33 93.47 230 98.97 C246.67 104.46 263.33 110.33 280 116.67 C296.67 123 313.33 129.81 330 137.2 C346.67 144.59 363.33 152.57 380 161.3 C396.67 170.04 413.33 179.52 430 190 C446.67 200.48 463.33 211.94 480 224.74 C496.67 237.53 513.33 251.66 530 267.65 C546.67 283.63 563.33 301.47 580 322 L580 370 H80 Z M80 58 C96.67 78.53 113.33 96.37 130 112.35 C146.67 128.34 163.33 142.47 180 155.26 C196.67 168.06 213.33 179.52 230 190 C246.67 200.48 263.33 209.96 280 218.7 C296.67 227.43 313.33 235.41 330 242.8 C346.67 250.19 363.33 257 380 263.33 C396.67 269.67 413.33 275.54 430 281.03 C446.67 286.53 463.33 291.64 480 296.45 C496.67 301.26 513.33 305.76 530 310 C546.67 314.24 563.33 318.23 580 322 L580 370 H80 Z" fill-rule="evenodd" fill="#f8f0d9"></path>
+<path d="M80 25V370H607 M74 35L80 25 86 35 M597 364L607 370 597 376" stroke="#243a4b" stroke-width="2"></path>
+<path d="M80 58 C96.67 61.77 113.33 65.76 130 70 C146.67 74.24 163.33 78.74 180 83.55 C196.67 88.36 213.33 93.47 230 98.97 C246.67 104.46 263.33 110.33 280 116.67 C296.67 123 313.33 129.81 330 137.2 C346.67 144.59 363.33 152.57 380 161.3 C396.67 170.04 413.33 179.52 430 190 C446.67 200.48 463.33 211.94 480 224.74 C496.67 237.53 513.33 251.66 530 267.65 C546.67 283.63 563.33 301.47 580 322" stroke="#b64a15" stroke-width="3"></path>
+<path d="M80 58 C96.67 78.53 113.33 96.37 130 112.35 C146.67 128.34 163.33 142.47 180 155.26 C196.67 168.06 213.33 179.52 230 190 C246.67 200.48 263.33 209.96 280 218.7 C296.67 227.43 313.33 235.41 330 242.8 C346.67 250.19 363.33 257 380 263.33 C396.67 269.67 413.33 275.54 430 281.03 C446.67 286.53 463.33 291.64 480 296.45 C496.67 301.26 513.33 305.76 530 310 C546.67 314.24 563.33 318.23 580 322" stroke="#066688" stroke-width="3"></path>
+<path d="M80 190H230 M230 190V370 M305 190V370 M430 190V370" stroke="#57697b" stroke-width="1.5" stroke-dasharray="6 5"></path>
+<path d="M230 190H430" stroke="#21384c" stroke-width="3"></path>
+<path d="M80 370v6 M230 370v6 M305 370v6 M430 370v6 M580 370v6" stroke="#243a4b" stroke-width="2"></path>
+</g>
+<g font-size="18" font-family="sans-serif" text-anchor="middle" fill="#203448">
+<text x="43" y="34">温度</text><text x="43" y="58" font-style="italic">T</text>
+<text x="59" y="196" font-style="italic">T<tspan baseline-shift="sub" font-style="normal" font-size="13">0</tspan></text>
+<text x="443" y="67">气相</text><text x="145" y="281">液相</text><text x="278" y="148">气液共存</text>
+<text x="435" y="145" fill="#a33d0b">气相线</text><text x="277" y="269" fill="#065878">液相线</text>
+<g stroke="#fff" stroke-width="2"><circle cx="230" cy="190" r="6.5" fill="#066688"></circle><circle cx="305" cy="190" r="6.5" fill="#21384c"></circle><circle cx="430" cy="190" r="6.5" fill="#b64a15"></circle></g>
+<g font-size="19" font-weight="bold"><text x="230" y="178" fill="#065878">L</text><text x="305" y="178">M</text><text x="430" y="216" dx="-18" fill="#a33d0b">G</text></g>
+<g font-size="17"><text x="80" y="398">0（纯 A）</text><text x="230" y="398" fill="#065878">0.30</text><text x="305" y="398">0.45</text><text x="430" y="398" fill="#a33d0b">0.70</text><text x="580" y="398">1（纯 B）</text></g>
+<text x="330" y="432">B 的摩尔分数</text>
+</g>
+</svg>
+<figcaption>定压下 A、B 理想双液系的温度–组成示意图。沿虚线向下读数。</figcaption>
+</figure>
+<p>整份样品由<strong data-term="物系点">物系点</strong> M 表示，向下读到<strong data-term="总组成">总组成</strong> <i>X</i><sub>B</sub> 为 0.45。液体和蒸气温度相同，故<strong>过 M 画水平线，与液相线、气相线的交点分别给出液相和气相的组成</strong>。从 L 读得液相中 B 的摩尔分数 <i>x</i><sub>B</sub> 为 0.30，从 G 读得气相中 <i>y</i><sub>B</sub> 为 0.70。B 更易挥发，所以在蒸气里占比更高。</p>
+<p class="part-label">（怎样从三个组成求两相的量）</p>
+<p>设液体、蒸气各有 <i>n</i><sub>液</sub>、<i>n</i><sub>气</sub> mol。用总摩尔数乘总组成，再把两相中的 B 分开算，得到的 B 一样多。</p>
+<div class="formula" role="math" aria-label="液相与气相的总物质的量乘总组成，等于各相中 B 的物质的量之和">
+<span class="math-line">(<i>n</i><sub>液</sub> + <i>n</i><sub>气</sub>)<i>X</i><sub>B</sub> = <i>n</i><sub>液</sub><i>x</i><sub>B</sub> + <i>n</i><sub>气</sub><i>y</i><sub>B</sub></span>
+</div>
+<p>展开括号，把含液相量的项移到左边，含气相量的项移到右边。</p>
+<div class="formula" role="math" aria-label="液相量乘线段 LM 的长度等于气相量乘线段 MG 的长度">
+<span class="math-line"><i>n</i><sub>液</sub>(<i>X</i><sub>B</sub> − <i>x</i><sub>B</sub>) = <i>n</i><sub>气</sub>(<i>y</i><sub>B</sub> − <i>X</i><sub>B</sub>)</span>
+</div>
+<p>括号里正是 LM、MG 的长度。两边除以气相量和 LM 的长度，就得到<strong data-term="杠杆规则">杠杆规则</strong>。<strong>在两相区内，液相量与气相量之比等于对侧线段之比</strong>。</p>
+<div class="formula" role="math" aria-label="液气摩尔数之比等于 MG 比 LM，代入得五比三">
+<span class="math-line"><span class="frac"><span class="num"><i>n</i><sub>液</sub></span><span class="den"><i>n</i><sub>气</sub></span></span> = <span class="frac"><span class="num">MG</span><span class="den">LM</span></span> = <span class="frac"><span class="num"><i>y</i><sub>B</sub> − <i>X</i><sub>B</sub></span><span class="den"><i>X</i><sub>B</sub> − <i>x</i><sub>B</sub></span></span></span>
+<span class="math-line">= <span class="frac"><span class="num">0.70 − 0.45</span><span class="den">0.45 − 0.30</span></span> = <span class="frac"><span class="num">5</span><span class="den">3</span></span></span>
+</div>
+<p>M 更靠近 L，液体果然更多。横轴用摩尔分数，算出的是摩尔数之比。若改用质量分数，算出的就是质量之比。</p>
+<p class="part-label">（换一份样品，两相各有多少摩尔）</p>
+<p>把 4.8 mol A 和 7.2 mol B 混合，在图示压力和温度 <i>T</i><sub>0</sub> 下达到平衡。求液相、气相中 B 的摩尔分数及两相各自的物质的量。</p>
+<details>
+<summary>查看解答</summary>
+<p>总量为 12 mol，先求 B 的总摩尔分数。</p>
+<div class="formula" role="math" aria-label="B 的总摩尔分数等于七点二除以十二，得零点六">
+<span class="math-line"><i>X</i><sub>B</sub> = <span class="frac"><span class="num">7.2</span><span class="den">12</span></span> = 0.60</span>
+</div>
+<p>新物系点仍在 L 和 G 之间。<strong>同温同压下，两个交点不变，液相和气相中 B 的摩尔分数仍分别为 0.30 和 0.70</strong>。按杠杆规则算出液气摩尔数之比。</p>
+<div class="formula" role="math" aria-label="液气摩尔数之比等于零点一比零点三，即一比三">
+<span class="math-line"><span class="frac"><span class="num"><i>n</i><sub>液</sub></span><span class="den"><i>n</i><sub>气</sub></span></span> = <span class="frac"><span class="num">0.70 − 0.60</span><span class="den">0.60 − 0.30</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span></span>
+</div>
+<p>把 12 mol 均分成 4 份，液体占 1 份，蒸气占 3 份。</p>
+<div class="formula" role="math" aria-label="液体三摩尔，蒸气九摩尔">
+<span class="math-line"><i>n</i><sub>液</sub> = 3 mol，　<i>n</i><sub>气</sub> = 9 mol</span>
+</div>
+</details>
+</section></div><h2>观察</h2><p>Skill 版把图中 L、M、G 三点与守恒公式对应；直接版也推导出正确的关系，练习还回代核对了 B 的总量。两名独立模型评阅者均能依据两稿解出变式。没有执行完整访谈、知识树合并和全书审查，也没有真人学习成效数据。</p></main></body></html>
