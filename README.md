@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/throttling.webp"><img src="examples/throttling.webp" width="43%" alt="节流过程示意图，跟踪同一摩尔气体，解释上下游分别如何做功"></a>
-  <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/compressibility.webp"><img src="examples/compressibility.webp" width="50%" alt="从侧栏定位压缩因子图，查看重点标注、公式推导和作业例题"></a>
+  <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/critical-point.webp"><img src="examples/critical-point.webp" width="43%" alt="从气体等温线理解临界点与临界常数，查看范德华方程的推导"></a>
 </p>
 
 
