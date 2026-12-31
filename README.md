@@ -1,55 +1,48 @@
-## 功能与设计理念
+# 系统教学 Skill
 
-根据学习者已经掌握的知识、学习目标和实际用途，生成一套个性化的系统教程，既适用于理解一个领域，也适用于学习完成一个项目。
+根据你的基础、学习目标和已有材料，生成一份可以在浏览器中打开的 **HTML 教程**。
 
-常规的 AI 教程通常按学科目录展开，容易把已掌握的内容重复讲一遍，却跳过学习者真正缺失的中间推理。这个 Skill 从学习的起点和终点倒推需要补齐的知识，再按理解的先后顺序逐个讲通。
+单个问题可以直接问 AI。想系统学一门课或完成一个项目，往往还要先弄清楚 **从哪里开始、按什么顺序学、每一步学到什么程度**。
 
-默认输出 HTML 教程，包含可折叠的知识树、多级目录、图文讲解、公式、练习与折叠解答、速查表和来源。
+- **学一门课**，按知识之间的先后关系安排章节。已经掌握的内容简讲，缺少的基础放在第一次用到之前。
+- **做一个项目**，按实际操作顺序组织教程。每一步都说明要做什么、为什么这样做、怎样判断结果是否正确。
 
 ## 效果展示
 
-**物理化学：二元气液相图与杠杆规则**
+物理化学教程节选，点击图片查看原图。
 
-来自 2026.12.12 的实际对照试读：同一模型、相同材料和教学要求、独立上下文；一组额外读取 v2026.12.08 的正文写作规则。具体模型型号及推理档位未记录。
+<p align="center">
+  <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/throttling.webp"><img src="examples/throttling.webp" width="43%" alt="节流过程示意图，跟踪同一摩尔气体，解释上下游分别如何做功"></a>
+  <a href="https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/compressibility.webp"><img src="examples/compressibility.webp" width="50%" alt="从侧栏定位压缩因子图，查看重点标注、公式推导和作业例题"></a>
+</p>
 
-共同提示词节选：
+左图跟踪同一摩尔气体，讲清节流过程中谁对谁做功。右图展示如何用压缩因子图反求压力，重点旁标明了判断依据和掌握要求。
 
-> 用一个具体情境讲清核心原理和公式为什么这样用，让学生能独立解同类变式。交代关键量的来历、适用条件，别跳步，别堆多余说明。
+## 如何实现
 
-### 使用 Skill
+1. **确定起点和目标**。通过几轮问答，弄清你已经会什么、卡在哪里，以及学完后希望独立解决什么问题。
+2. **搭建知识树**。主代理和两个子代理分别梳理资料、筛选重点，再通过问卷确认哪些基础需要补讲，据此安排章节和讲解深度。
+3. **一次讲清一个问题**。从具体情境出发，用图解和推导说明结论从何而来、在什么条件下适用。两名审查者分别检查推理是否跳步、解释是否充分，通过后再写下一个问题。
+4. **用教程做一遍**。未参与写作的审查者通读全文，尝试只靠教程完成目标任务，并检查能否从目录和速查表找到所需解释。
 
-[![Skill 版：三个组成点分别代表什么](examples/phase-diagram/skill.png)](https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/phase-diagram/skill.png)
-
-### 直接生成
-
-[![直接生成版：定压气液图](examples/phase-diagram/direct.png)](https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/phase-diagram/direct.png)
-
-[下载完整试读对照 HTML](https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/examples/phase-diagram/comparison.html)（含公式推导、练习和折叠解答，保存后在浏览器打开）
-
-两版均能正确讲解杠杆规则；Skill 版将图中的三个点与公式对应，直接版也有明确的物料衡算和验算。在同次小规模测试中，三份加用设计规则的大纲覆盖了全部 12 项抽查重点，三份直接生成大纲各覆盖 11–12 项。两组仍有共同遗漏。本次只对照设计与正文规则，未比较完整教学流程或真人学习成绩。
-
-## 实现方法
-
-- **端点建模**：通过访谈区分学习者当前的能力和希望独立做到的事。分别确定每个概念需要掌握到什么程度、用什么表现验收，以及在哪里停止。
-- **知识树构建**：主模型与两个子模型独立建树，合并后选出关键能力及必要先修。结合学习者真实回答补齐缺口，再按依赖关系和用途安排章节。
-- **微小闭环**：以一个能独立理解或运用的问题为单位写作，先建立具体情境，再解释量、条件与因果，接到结论和应用。每个闭环通过形式检查和两名独立审查者的检查，才生成下一个。
-- **成稿核验**：由未参与写作的审查者分别顺读教程、用教程完成核心任务、带着实际问题回查；有习题时另查题目及解答。发现遗漏或推理断点，修正后从受影响的节起重新审查至末尾。
-- **排版与自动检查**：内置 HTML 模板和 Python 检查程序，检查目录、锚点、概念首次加粗、数学块、题面与折叠答案等结构；语义与教学效果由独立审查负责。
-
-[教学设计](systematic-teaching/references/design.md) · [正文与双审规则](systematic-teaching/references/section.md) · [成稿检验](systematic-teaching/references/final.md) · [Skill 源文件](systematic-teaching/SKILL.md)
+[教学设计](systematic-teaching/references/design.md) · [正文写作与审查](systematic-teaching/references/section.md) · [成稿检验](systematic-teaching/references/final.md)
 
 ## 安装与使用
 
-把这句话发给支持安装 Skill、运行 Python 和独立子代理的 Agent：
+将下面的指令发给支持安装 Skill、运行 Python 和调用独立子代理的 AI 助手。
 
 ```text
 请按 https://raw.githubusercontent.com/luc356029-bit/systematic-teaching-skill/main/docs/install.md 安装系统教学 Skill。
 ```
 
-安装后直接描述主题及目标即可，例如：
+安装后，附上教材、课件或项目资料，按需填写以下内容。
 
 ```text
-使用系统教学 Skill，结合我的基础和目标，教我从零理解 PID 控制，并能独立分析比例、积分、微分项对系统响应的影响。
+使用系统教学 Skill 编写一份关于……的教程。
+当前掌握程度：
+期望达到的水平：
+目前卡在：
+已有材料：
+补充要求：
+交付形式：完整 HTML
 ```
-
-也可以附上教材、课程材料、论文或项目资料。Agent 会先询问学习基础与目标，再开始构建教程。
