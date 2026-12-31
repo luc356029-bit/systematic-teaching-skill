@@ -1,0 +1,13 @@
+interface:
+  display_name: 系统教学
+  short_description: 按概念确定掌握深度，逐个讲通并独立双审，交付带知识树和数学块的教程
+  default_prompt: 使用 $systematic-teaching，结合我的基础、目标和实际用途，为我制作一份完整的系统教学教程。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

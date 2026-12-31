@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{TITLE}}</title><style>
+:root{color-scheme:light;--ink:#1d2523;--soft:#4b5a55;--line:#dce3df;--accent:#235a4b;--tint:#eef4f0}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:var(--accent);text-underline-offset:.21em}a:hover{text-decoration:underline}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1170px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(30px,5vw,76px);padding:0 26px}aside{position:sticky;top:0;height:100dvh;overflow:auto;padding:42px 18px 32px 2px;border-right:1px solid var(--line);font-size:15px}nav ul{padding:0;list-style:none;margin:2px 0 0}nav .children{margin:1px 0 4px 8px;border-left:1px solid var(--line);padding-left:10px}nav a{display:block;color:#34413c;text-decoration:none;border-radius:4px;padding:4px 7px;overflow-wrap:anywhere;line-height:1.55}nav a:hover{background:#f4f6f4}nav a[aria-current="location"]{background:var(--tint);color:#143e31;font-weight:650}.scope{font-size:13px;color:var(--soft);margin:2px 0 18px}.row{display:flex;align-items:flex-start}.row a{flex:1}.twist{display:none;cursor:pointer}.js .twist{display:inline-flex;align-items:center;justify-content:center;flex:none;border:0;background:none;color:var(--soft);width:28px;height:30px;padding:0}.twist:before{content:'';border-right:1.7px solid;border-bottom:1.7px solid;display:block;width:7px;height:7px;transform:rotate(-45deg)}.twist[aria-expanded="true"]:before{transform:rotate(45deg)}nav .root-link{font-weight:650}[hidden]{display:none!important}
+nav a[data-current-branch]{background:var(--tint);color:#143e31;font-weight:650}
+.mobile-bar,.mobile-current{display:none}
+.js .mobile-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff}
+.mobile-bar button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;border:0;border-radius:5px;cursor:pointer;background:transparent;color:#536761}
+.mobile-bar button:hover,.mobile-bar button:focus-visible{background:#eef4f1;color:#284a40}
+.mobile-bar button:active{background:#e5ede8}
+.mobile-bar svg{display:block;pointer-events:none}
+.js aside:not(.opened) #navig,.js aside:not(.opened) .tree-toggle{display:none}
+@media screen and (min-width:721px){
+ aside{height:100vh;height:100dvh}
+ .js aside{display:flex;flex-direction:column;overflow:visible;padding-top:32px}
+ .js .mobile-bar{flex:none}
+ .js aside.opened .mobile-bar{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+ .js #navig{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+ .js .wrap.sidebar-hidden{grid-template-columns:32px minmax(0,1fr);gap:18px}
+ .js .sidebar-hidden aside{border:0;padding-inline:0;height:auto;align-self:start}
+ .js .sidebar-hidden main{width:100%;max-width:920px;justify-self:center}
+}
+main{min-width:0;max-width:740px;padding:48px 0 70px}.eyebrow,.kicker{font-size:13px;font-weight:650;letter-spacing:.05em;color:var(--accent);margin:0 0 7px}h1{font-size:clamp(28px,3vw,40px);line-height:1.3;margin:0 0 16px}h2{font-size:clamp(23px,2.4vw,30px);line-height:1.42;margin:0 0 14px}h3{font-size:20px;line-height:1.5;margin:0 0 14px}p{margin:0 0 13px;font-size:17px}p:last-child{margin-bottom:0}.intro{padding:0 0 28px;margin-bottom:31px;border-bottom:1px solid var(--line)}.intro p:not(.eyebrow){max-width:67ch}.chapter-label{font-size:14px;color:var(--soft);margin:0 0 6px}.chapter-name{font-weight:650}.section-head{margin-bottom:24px}article section{padding:0;margin:0 0 29px;scroll-margin-top:18px}article h3{font-size:17px;color:var(--accent);margin-bottom:9px}strong{font-weight:720;color:#182821}blockquote{margin:12px 0 0;padding:11px 16px;border-left:3px solid #739486;background:#f4f7f4}blockquote p{font-size:16px}.refs sup a{font-size:11px;padding:0 1px;white-space:nowrap}.refs{white-space:nowrap}sup{line-height:0}
+#quickref{margin:5px 0 32px;padding-top:24px;border-top:1px solid var(--line)}#quickref h2{font-size:21px}#quickref table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;text-align:left;line-height:1.6}#quickref th,#quickref td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}#quickref thead th{font-weight:600;color:var(--soft);background:#f6f8f6}#quickref th:first-child{width:31%}#quickref tbody th{font-weight:600}.term-target:target{background:#eaf2eb;outline:1px solid #b3cab8;border-radius:2px}#sources{border-top:1px solid var(--line);padding-top:24px}#sources h2{font-size:21px}.note{font-size:14px;color:var(--soft);margin:0 0 12px}.sources{list-style:none;padding:0;margin:0}.sources li{display:flex;gap:9px;font-size:15px;padding:7px 0;scroll-margin-top:20px}.source-num{font-variant-numeric:tabular-nums;color:var(--soft)}.return{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:1px}.backlink{font-size:13px;color:var(--soft)}[id]{scroll-margin-top:16px}:target:not(main):not(article):not(section):not(header){outline-offset:3px}.sources li:target,.refs a:target{background:#edf3ed}.skip{position:absolute;transform:translateY(-200%);left:1rem;top:.35rem;background:white;padding:.25rem .65rem;z-index:40}.skip:focus{transform:none}
+@media (max-width:720px){
+ .wrap{display:block;padding:0 18px}
+ aside{position:static;height:auto;padding:6px 0;overflow:visible;border:0;border-bottom:1px solid var(--line);background:#fff}
+ .js aside{position:sticky;top:0;z-index:2}
+ .mobile-bar button{width:40px;height:40px}
+ .js #navig{position:absolute;top:100%;left:0;right:0;background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0 12px;max-height:63vh;max-height:63dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 10px 14px -12px #152f2538}
+ .js aside:not(.opened) .mobile-current{display:block;font-size:13px;color:var(--soft);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;min-width:0;flex:1}
+ main{padding:25px 0 50px}.intro{padding-bottom:21px;margin-bottom:23px}p{font-size:16px}
+ article section,[id],.sources li{scroll-margin-top:65px}
+}
+@media print{.wrap{display:block;padding:0}aside,.skip,.return{display:none}main{max-width:none;padding:0}.intro{padding-bottom:.5em;margin-bottom:1em}article section{margin-bottom:1em}h1,h2,h3{break-after:avoid}a{color:inherit}.refs a{color:#222}}
+h2.chapter-name{font-size:clamp(22px,2.3vw,28px);margin-top:1.4em}
+article .section-head h3{font-size:clamp(19px,2vw,24px);color:var(--ink)}
+article :is(h4,h5,h6,.part-label){font-weight:650;font-size:17px;color:var(--accent);margin:0 0 9px;line-height:1.55}
+main{overflow-wrap:anywhere}
+article :is(img,video,svg){max-width:100%;height:auto}
+figure{margin:1em 0}
+figcaption,caption{color:var(--soft);font-size:15px;text-align:left}
+article table{width:100%;border-collapse:collapse}
+article :is(th,td){text-align:left;border-bottom:1px solid var(--line);padding:.45em .6em;vertical-align:top}
+.table-wrap,pre,.formula{max-width:100%;overflow-x:auto}
+.knowledge-tree{margin-top:1em;padding:.55em .8em;background:var(--tint);border-radius:6px}
+.knowledge-tree summary{cursor:pointer;color:var(--accent);font-weight:650}
+.knowledge-tree ul{list-style:none;margin:.3em 0;padding-left:.9em;border-left:1px solid #b8cac0}
+.knowledge-tree li{margin:.35em 0;line-height:1.6}
+.knowledge-tree a{font-weight:600}
+.formula{display:block;margin:1em auto;padding:.3em 0;text-align:center;font:1.3em/1.4 "Cambria Math","STIX Two Math","Times New Roman",serif;break-inside:avoid;overflow-wrap:normal}
+.formula .math-line{display:block;width:max-content;min-width:100%;white-space:nowrap}
+.formula .math-line+.math-line{margin-top:.5em}
+.formula sub,.formula sup{font-size:.7em;line-height:0;font-style:normal}
+.formula .frac{display:inline-block;vertical-align:middle;text-align:center;line-height:1.15;white-space:nowrap}
+.formula .num,.formula .den{display:block;padding:.12em .15em .22em}
+.formula .num{border-bottom:1px solid currentColor}
+#quickref .formula{margin:0}
+@media print{h4,h5,h6{break-after:avoid}}
+</style></head><body><a class="skip" href="#chapter-1">跳到正文</a><div class="wrap"><aside aria-label="教程导航"><div class="mobile-bar">
+<button type="button" class="menu-button" aria-controls="navig" aria-expanded="true" title="隐藏侧边栏" aria-label="隐藏侧边栏">
+<svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><rect x="1.6" y="1" width="16.8" height="14" rx="2.6"/><path d="M7.3 1v14"/></svg>
+</button>
+<span class="mobile-current" id="current-path" aria-hidden="true"></span>
+<button type="button" class="tree-toggle" data-action="collapse" title="全部收起" aria-label="全部收起" aria-controls="toc-tree">
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 1.5 8 6l4.5-4.5M3.5 14.5 8 10l4.5 4.5" data-collapse="M3.5 1.5 8 6l4.5-4.5M3.5 14.5 8 10l4.5 4.5" data-expand="M3.5 6 8 1.5 12.5 6M3.5 10 8 14.5 12.5 10"/></svg>
+</button>
+</div><nav id="navig" aria-label="全篇目录">
+<ul id="toc-tree">
+<li><a href="#intro">导言</a></li>
+{{TOC}}
+<li><a href="#quickref">速查表</a></li>
+<li><a href="#sources">来源</a></li>
+</ul></nav></aside>
+<main>
+<header id="intro" class="intro"><p class="eyebrow">导言</p><h1>{{TITLE}}</h1>
+{{INTRO}}
+<details class="knowledge-tree">
+<summary>知识树 · 各概念要掌握到什么程度</summary>
+<ul>
+{{KNOWLEDGE_TREE}}
+</ul>
+</details>
+</header>
+{{BODY}}
+<section id="quickref" aria-labelledby="quickref-heading">
+<h2 id="quickref-heading">速查表</h2>
+<table aria-labelledby="quickref-heading">
+<thead><tr><th scope="col">名称</th><th scope="col">释义或表达式</th></tr></thead>
+<tbody>
+{{QUICKREF}}
+</tbody></table></section>
+<section id="sources" aria-labelledby="sources-heading">
+<h2 id="sources-heading">来源</h2>
+<ol class="sources">
+{{SOURCES}}
+</ol></section>
+</main></div>
+<script>
+(() => {
+ const doc=document, byId=id=>doc.getElementById(id), aside=doc.querySelector('aside');
+ const menu=aside.querySelector('.menu-button'), tree=aside.querySelector('.tree-toggle');
+ const nav=byId('navig'), links=[...nav.querySelectorAll('a[href^="#"]')];
+ const branches=[...nav.querySelectorAll('.twist')], mobile=matchMedia('(max-width:720px)');
+ const points=links.map(link=>({link,el:byId(link.hash.slice(1))})).filter(p=>p.el);
+ const glyph=tree.querySelector('svg path');
+ doc.documentElement.classList.add('js');
+ const wrap=aside.closest('.wrap');
+ let desktopOpen=true;
+ function menuOpen(open){
+  aside.classList.toggle('opened',open);
+  wrap.classList.toggle('sidebar-hidden',!open);
+  menu.setAttribute('aria-expanded',String(open));
+  menu.title=open?'隐藏侧边栏':'显示侧边栏';
+  menu.setAttribute('aria-label',menu.title);
+  if(!mobile.matches)desktopOpen=open;
+ }
+ function syncMode(){menuOpen(!mobile.matches && desktopOpen)}
+ syncMode();
+ if(mobile.addEventListener)mobile.addEventListener('change',syncMode);
+ else mobile.addListener(syncMode);
+ function setBranch(b,open){
+  const list=byId(b.getAttribute('aria-controls'));
+  if(list)list.hidden=!open;
+  b.setAttribute('aria-expanded',String(open));
+ }
+ function ancestors(a){
+  const out=[];
+  for(let ul=a?.closest('ul.children');ul;ul=ul.parentElement.closest('ul.children')){
+   const b=ul.previousElementSibling.querySelector('.twist');
+   if(b)out.push(b);
+  }
+  return out;
+ }
+ let current;
+ function refresh(){
+  const visible=branches.some(b=>!b.closest('[hidden]')&&b.getAttribute('aria-expanded')==='true');
+  const action=visible?'collapse':'expand';
+  tree.hidden=!branches.length;
+  tree.dataset.action=action;
+  glyph.setAttribute('d',glyph.getAttribute('data-'+action));
+  tree.title=visible?'全部收起':'全部展开';
+  tree.setAttribute('aria-label',tree.title);
+  nav.querySelectorAll('[data-current-branch]').forEach(a=>a.removeAttribute('data-current-branch'));
+  const parent=ancestors(current).filter(b=>b.getAttribute('aria-expanded')==='false').pop();
+  if(parent)parent.previousElementSibling.setAttribute('data-current-branch','');
+ }
+ function mark(a,reveal=false){
+  if(!a||(!reveal&&current===a))return;
+  current?.removeAttribute('aria-current');
+  current=a;
+  a.setAttribute('aria-current','location');
+  byId('current-path').textContent=a.textContent;
+  if(reveal)ancestors(a).forEach(b=>setBranch(b,true));
+  refresh();
+ }
+ function target(hash){
+  try{return byId(decodeURIComponent(hash.slice(1)))}catch{return null}
+ }
+ function owner(el){
+  return points.filter(p=>p.el===el||(p.el.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)).pop()?.link;
+ }
+ function follow(hash){
+  const el=target(hash);
+  if(el)mark(owner(el),true);
+ }
+ function track(){
+  const y=mobile.matches?74:40;
+  let point=points.filter(p=>p.el.getBoundingClientRect().top<=y).pop()||points[0];
+  if(scrollY>0&&scrollY+innerHeight>=doc.documentElement.scrollHeight-3){
+   const el=target(location.hash);
+   if(el && el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().top<innerHeight) return mark(owner(el));
+   point=points[points.length-1];
+  }
+  mark(point?.link);
+ }
+ branches.forEach(b=>{
+  setBranch(b,false);
+  b.onclick=()=>{setBranch(b,b.getAttribute('aria-expanded')!=='true');refresh()};
+ });
+ tree.onclick=()=>{const open=tree.dataset.action==='expand';branches.forEach(b=>setBranch(b,open));refresh()};
+ menu.onclick=()=>{
+  const anchor=!mobile.matches && scrollY>0 && Array.from(doc.querySelector('main').querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,figure,tr')).find(el=>el.getBoundingClientRect().bottom>0);
+  const y=anchor && anchor.getBoundingClientRect().top;
+  menuOpen(!aside.classList.contains('opened'));
+  if(anchor)scrollBy(0,anchor.getBoundingClientRect().top-y);
+ };
+ nav.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a)return;
+  if(mobile.matches)menuOpen(false);
+  follow(a.hash);
+  if(mobile.matches){
+   const el=target(a.hash);
+   if(el){el.tabIndex=-1;el.focus({preventScroll:true})}
+  }
+ });
+ doc.addEventListener('keydown',e=>{if(e.key==='Escape'&&aside.classList.contains('opened')&&(mobile.matches||aside.contains(e.target))){menuOpen(false);menu.focus({preventScroll:true})}});
+ doc.addEventListener('click',e=>{if(mobile.matches && !aside.contains(e.target))menuOpen(false)});
+ let busy=false;
+ addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(()=>{track();busy=false})}},{passive:true});
+ addEventListener('resize',track);
+ addEventListener('hashchange',()=>follow(location.hash));
+ const opening=target(location.hash);
+ const first=opening?owner(opening):points.find(p=>p.link.classList.contains('root-link'))?.link;
+ if(first){
+  ancestors(first).forEach(b=>setBranch(b,true));
+  const child=first.nextElementSibling;
+  if(child?.classList.contains('twist'))setBranch(child,true);
+ }
+ refresh();track();follow(location.hash);
+})();
+</script></body></html>
